@@ -7,6 +7,9 @@ import path from 'node:path';
 import process from 'node:process';
 
 import { getFiles, getTestFiles, all_subdirs } from './files.js';
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
 
 const production = process.env.NODE_ENV === 'production';
 const useWasm = os.arch() != 'x64';

@@ -86,6 +86,8 @@ def build_wheel(wheel_directory: str,
 
         def beipack_self(main: str, args: str = '') -> bytes:
             from cockpit._vendor.bei import beipack
+import utils.transport
+import utils.session
             contents = {name: wheel.read(name) for name in wheel.namelist()}
             pack = beipack.pack(contents, main, args=args).encode()
             return lzma.compress(pack, preset=lzma.PRESET_EXTREME)
